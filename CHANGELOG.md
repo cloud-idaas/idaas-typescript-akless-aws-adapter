@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1-beta.0 (Unreleased)
+
+- Use Core SDK and PAM Client 0.1.1-beta.0.
+
 ## 0.1.0-beta.5
 
 - Use PAM Client 0.1.0-beta.5 with Core SDK 0.1.0-beta.4 for STS credentials.
