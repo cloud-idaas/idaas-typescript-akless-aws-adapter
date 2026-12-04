@@ -9,10 +9,12 @@ Use IDaaS PAM temporary credentials with AWS SDK for JavaScript v3.
 Supports Node.js 20, 22, and 24, JavaScript CommonJS/ESM, and TypeScript 4.7 or later. This is a Node.js SDK, not a browser SDK. Check your registry for available beta versions; use a provided package archive when evaluating an unreleased version.
 
 ```sh
-npm install @cloud-idaas/core-sdk @cloud-idaas/akless-aws-adapter
+npm install @cloud-idaas/core-sdk@0.1.0-beta.4 @cloud-idaas/akless-aws-adapter@0.1.0-beta.4
 ```
 
 ## Usage
+
+The Factory accepts an optional integer `durationSeconds` from 900 to 43200. Omit it to use the PAM default. The target role can impose a lower maximum. For the default, call `createAwsCredentialsProvider(roleId)`.
 
 Configure Core using CLOUD_IDAAS_CONFIG_PATH or ~/.cloud_idaas/client-config.json. Provide developerApiEndpoint and an identity authorized for PAM access. Replace example identifiers with your settings. Save the following ESM example as `example.mjs` and run it with Node.js. CommonJS uses the same named exports through `require`; asynchronous calls belong inside an async function.
 
@@ -22,7 +24,7 @@ import { createAwsCredentialsProvider } from '@cloud-idaas/akless-aws-adapter';
 
 await IDaaSCredentialProviderFactory.init();
 try {
-  const credentials = createAwsCredentialsProvider('role-external-id');
+  const credentials = createAwsCredentialsProvider('role-external-id', { durationSeconds: 1800 });
   try {
     await credentials();
     // Pass credentials to new S3Client({ region: '...', credentials }).
