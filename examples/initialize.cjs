@@ -4,8 +4,11 @@ const { createAwsCredentialsProvider } = require('@cloud-idaas/akless-aws-adapte
 async function main() {
   await IDaaSCredentialProviderFactory.init();
   try {
+    // Use 900 to 43200 whole seconds, subject to the target role maximum.
+    // For the PAM default, call createAwsCredentialsProvider(roleId).
     const credentials = createAwsCredentialsProvider(
       process.env.IDAAS_ROLE_EXTERNAL_ID || 'role-id',
+      { durationSeconds: 1800 },
     );
     try {
       await credentials();
