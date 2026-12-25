@@ -4,7 +4,7 @@ Use Node.js 24 for development and run commands from this repository root. The p
 
 ## Development
 
-The checked-in lockfile requires matching Core and PAM package archives before installing development dependencies. Obtain archives for the versions declared in package.json, from published packages or a supplied SDK build, then stage them with:
+The lockfile pins Core to the published npm package. Only run the following step when testing a matching local Core archive:
 
 ```sh
 npm run bootstrap:deps -- /path/to/sdk-packages
@@ -16,7 +16,13 @@ npm run verify
 npm run build
 ```
 
+Run `npm run audit:deps` to check locked dependencies against the CI and release policy: no runtime advisories and no high or critical development advisories.
+
 Use `npm run format` to apply formatting. Check Markdown formatting and links for documentation-only changes; run relevant checks and tests for code changes.
+
+## Standalone package validation
+
+`npm run validate:repository` builds Core and this adapter in an isolated workspace, then validates a fresh consumer without PAM Client. It checks CommonJS/ESM entry points, TypeScript 4.7 with `skipLibCheck: false`, and Node.js 20/22/24. To check already-built Core and adapter archives, run `npm run validate:standalone -- /path/to/sdk-packages`. The archive directory must contain the exact versions declared in `package.json`.
 
 ## Pull requests
 

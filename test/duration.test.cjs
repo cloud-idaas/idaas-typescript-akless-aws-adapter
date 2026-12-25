@@ -4,6 +4,8 @@ const {
   IDaaSPamAwsCredentialsProvider,
 } = require('@cloud-idaas/akless-aws-adapter');
 
+const adapterVersion = require('../package.json').version;
+
 describe('Factory STS request contract', () => {
   it('validates Factory and Builder durations before resolving a PAM client', () => {
     for (const durationSeconds of [899, 43201, 900.5]) {
@@ -90,11 +92,18 @@ describe('Factory STS request contract', () => {
         const query = new URL(request.url).searchParams;
         assert.equal(query.get('cloudAccountRoleExternalId'), 'role');
         assert.equal(query.get('durationSeconds'), seconds?.toString() ?? null);
+        const ua = request.headers['user-agent'];
         assert.ok(
-          request.headers['user-agent'].includes(
-            'idaas-typescript-akless-aws-adapter/' + require('../package.json').version,
+          ua.startsWith(
+            `idaas-typescript-akless-aws-adapter/${adapterVersion} idaas-typescript-core-sdk/`,
           ),
+          ua,
         );
+        assert.ok(
+          ua.includes(` Node.js/${process.versions.node} OS(${process.platform}; ${process.arch})`),
+          ua,
+        );
+        assert.ok(Buffer.byteLength(ua, 'utf8') <= 512, ua);
       }
     });
   }

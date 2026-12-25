@@ -2,11 +2,13 @@ import { CredentialException } from '@cloud-idaas/core-sdk';
 import {
   type AklessProviderOptions,
   AklessProviderBuilder,
-  CachedCloudCredentialProvider,
+  RoleCredentialProvider,
   type ExpiringCredential,
   credentialExpiration,
-  credentialString,
-} from '@cloud-idaas/pam-client-sdk';
+} from './credential-provider';
+import { credentialString } from './role-query';
+export type { AklessProviderOptions } from './credential-provider';
+export type { CloudAccountRoleAccessCredential, RoleCredentialSource } from './role-query';
 import { SDK_VERSION } from './sdk-version';
 
 /** AWS STS snapshot mapped from PAM, with expiration as an ISO 8601 timestamp. */
@@ -29,7 +31,7 @@ export interface AwsCredentialIdentity {
 export interface AwsCredentialsProvider {
   /** @returns An independent credential snapshot for request signing; rejects with IDaaSException on failure. */
   (): Promise<AwsCredentialIdentity>;
-  /** Closes owned PAM/HTTP resources, leaving the caller's AWS client and injected resources open. */
+  /** Closes owned HTTP resources, leaving the caller's AWS client and injected resources open. */
   close(): void;
 }
 /**
@@ -38,7 +40,7 @@ export interface AwsCredentialsProvider {
  * returns an ISO expiration snapshot; toAwsCredentialsProvider converts it to Date at the adapter boundary.
  * Callers must call close; injected PAM, HTTP, and machine credential sources remain caller-owned.
  */
-export class IDaaSPamAwsCredentialsProvider extends CachedCloudCredentialProvider<AwsSessionCredentials> {
+export class IDaaSPamAwsCredentialsProvider extends RoleCredentialProvider<AwsSessionCredentials> {
   /** @returns A role configuration builder without I/O; build preserves constructor validation and resource ownership. */
   static builder(): AklessProviderBuilder<IDaaSPamAwsCredentialsProvider> {
     return new AklessProviderBuilder((options) => new IDaaSPamAwsCredentialsProvider(options));

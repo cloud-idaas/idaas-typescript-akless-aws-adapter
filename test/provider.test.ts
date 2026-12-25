@@ -1,5 +1,5 @@
 import { strict as assert } from 'node:assert';
-import { type CloudAccountRoleAccessCredential } from '@cloud-idaas/pam-client-sdk';
+import { type CloudAccountRoleAccessCredential } from '../src';
 import { IDaaSPamAwsCredentialsProvider, createAwsCredentialsProvider } from '../src';
 import { GetCallerIdentityCommand, STSClient } from '@aws-sdk/client-sts';
 
